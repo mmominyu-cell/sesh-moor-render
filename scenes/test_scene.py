@@ -48,7 +48,6 @@ if args.engine == "cycles":
 else:
     scene.render.engine = "BLENDER_EEVEE_NEXT"
     scene.eevee.taa_render_samples = 16
-    scene.eevee.use_shadow = True
 
 # world: deep blue night
 world = bpy.data.worlds.new("Night") if not scene.world else scene.world
