@@ -108,7 +108,7 @@ jobs:
           EGL_PLATFORM: surfaceless
         run: |
           mkdir -p frames
-          time xvfb-run -a ~/blender/blender -b --factory-startup \
+          time xvfb-run -a ~/blender/blender -b --factory-startup --python-exit-code 1 \
             --python "$SCRIPT" -- \
             --start ${{ matrix.start }} --end ${{ matrix.end }} \
             --out frames --engine "$ENGINE"
@@ -119,6 +119,7 @@ jobs:
         with:
           name: frames-chunk-${{ matrix.chunk }}
           path: frames/
+          if-no-files-found: error
           retention-days: 7
 
   encode:
@@ -132,6 +133,12 @@ jobs:
           pattern: frames-chunk-*
           path: frames
           merge-multiple: true
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -version | head -1
 
       - name: Encode MP4
         run: |
